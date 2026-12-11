@@ -1,3 +1,5 @@
+import type { Result } from "#lib/types/Result.js";
+
 interface ServerInfo {
     playerCount: string;
     maxPlayers: string;
@@ -24,11 +26,11 @@ export async function getServerInfo(slug: string) {
     return serverCache.info;
 }
 
-async function fetchServerInfo(slug: string) {
-    return {
+async function fetchServerInfo(slug: string): Promise<Result<ServerInfo>> {
+    return {ok: true, data: {
         playerCount: "10",
         maxPlayers: "60",
         joinCode: slug,
         name: "Placeholder"
-    } satisfies ServerInfo
+    }}
 }
