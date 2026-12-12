@@ -44,7 +44,7 @@ export async function getServerInfo(slug: string): Promise<Result<ServerInfo>> {
     return {ok: true, data: serverCache.info};
 }
 
-async function fetchServerInfo(key: string): Promise<Result<ServerInfo>> {
+export async function fetchServerInfo(key: string): Promise<Result<ServerInfo>> {
     const res = await callERLCapi(key, "/v2/server", "GET");
     if (!res.ok) {
         return res;
