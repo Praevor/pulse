@@ -12,6 +12,8 @@
     <p class="font-bold text-xl">{user.name}</p>
     <p>Created at {new Date(user.createdAt).toLocaleDateString("en-GB")}</p>
     <br>
+    <a href={resolve("/logout")} data-sveltekit-reload class="p-1 bg-red-500 hover:bg-red-700 duration-300 text-black rounded-xl">Log out</a>
+    <br>
     <p class="font-bold text-xl">Servers</p>
     {#if data.servers.length === 0}
         <p>No servers</p>
