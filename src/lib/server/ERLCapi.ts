@@ -1,7 +1,8 @@
+import { API_KEY } from "$app/env/private";
 import type { Result } from "#lib/types/Result.js";
 
 export async function callERLCapi(key: string, path: string, method: "GET" | "POST", body?: object, searchParams?: URLSearchParams): Promise<Result<object>> {
-    if (!process.env.API_KEY) throw new Error("Missing API_KEY in env");
+    if (!API_KEY) throw new Error("Missing API_KEY in env");
 
     const url = new URL(path, "https://api.erlc.gg");
 
@@ -18,7 +19,7 @@ export async function callERLCapi(key: string, path: string, method: "GET" | "PO
             method,
             headers: {
                 "server-key": key,
-                "Authorization": process.env.API_KEY,
+                "Authorization": API_KEY,
                 "Content-Type": "application/json"
             },
             body: JSON.stringify(body)

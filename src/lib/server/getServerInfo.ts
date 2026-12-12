@@ -4,6 +4,7 @@ import { db } from "./db";
 import { serversTable } from "./db/schema";
 import { callERLCapi } from "./ERLCapi";
 import Cryptr from 'cryptr';
+import {SECRET} from "$app/env/private"
 
 interface ServerInfo {
     playerCount: string;
@@ -13,7 +14,7 @@ interface ServerInfo {
 }
 
 const cache = new Map<string, {updateAt: Date, info: ServerInfo}>();
-export const cryptr = new Cryptr(process.env.SECRET ?? "a");
+export const cryptr = new Cryptr(SECRET);
 
 export async function getServerInfo(slug: string): Promise<Result<ServerInfo>> {
     const [server] = await db
