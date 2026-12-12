@@ -1,5 +1,9 @@
 import type { Result } from "#lib/types/Result.js";
+import { eq } from "drizzle-orm";
+import { db } from "./db";
+import { serversTable } from "./db/schema";
 import { callERLCapi } from "./ERLCapi";
+import Cryptr from 'cryptr';
 
 interface ServerInfo {
     playerCount: string;
@@ -9,18 +13,29 @@ interface ServerInfo {
 }
 
 const cache = new Map<string, {updateAt: Date, info: ServerInfo}>();
+export const cryptr = new Cryptr(process.env.SECRET ?? "a");
 
 export async function getServerInfo(slug: string): Promise<Result<ServerInfo>> {
+    const [server] = await db
+        .select()
+        .from(serversTable)
+        .where(eq(serversTable.slug, slug))
+        .limit(1);
+
+    if (!server) return {ok: false, error: "Server not found"}
+
+    const key = cryptr.decrypt(server.key);
+
     const serverCache = cache.get(slug);
     if (!serverCache) {
-        const serverInfo = await fetchServerInfo(slug);
+        const serverInfo = await fetchServerInfo(key);
         if (!serverInfo.ok) return serverInfo;
         cache.set(slug, {updateAt: new Date(Date.now() + 10_000), info: serverInfo.data});
         return {ok: true, data: serverInfo.data};
     }
     const now = new Date();
     if (serverCache.updateAt.getTime() <= now.getTime()) {
-        const serverInfo = await fetchServerInfo(slug);
+        const serverInfo = await fetchServerInfo(key);
         if (!serverInfo.ok) return serverInfo;
         cache.set(slug, {updateAt: new Date(Date.now() + 10_000), info: serverInfo.data});
         return {ok: true, data: serverInfo.data};
