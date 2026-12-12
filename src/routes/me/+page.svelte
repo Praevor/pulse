@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
+
     let { data } = $props();
     const user = $derived(data.user);
 </script>
@@ -9,4 +11,16 @@
     {/if}
     <p class="font-bold text-xl">{user.name}</p>
     <p>Created at {new Date(user.createdAt).toLocaleDateString("en-GB")}</p>
+    <br>
+    <p class="font-bold text-xl">Servers</p>
+    {#if data.servers.length === 0}
+        <p>No servers</p>
+    {/if}
+
+    {#each data.servers as server (server.slug)}
+        <div class="border border-gray-500 my-3 w-fit items-center mx-auto p-2 rounded-xl">
+            <a href={resolve('/[slug]', { slug: server.slug })} class="font-bold text-blue-500 underline">{server.slug}</a>
+            <p>Created at {server.createdAt.toLocaleDateString("en-GB")}</p>
+        </div>
+    {/each}
 </div>
