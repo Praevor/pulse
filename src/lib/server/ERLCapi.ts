@@ -29,8 +29,13 @@ export async function callERLCapi(key: string, path: string, method: "GET" | "PO
     }
 
     const resBody = await res.json()
+    const code = resBody.code;
 
     if (!res.ok) {
+        if (code == 3002) {
+            return {ok: false, error: "Server offline"}
+        }
+
         console.warn(resBody);
         return {ok: false, error: `Error while sending request: ${res.status}`};
     }
