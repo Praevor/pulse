@@ -4,7 +4,7 @@ import { cryptr, fetchServerInfo } from "./getServerInfo";
 import { db } from "./db";
 import { serversTable } from "./db/schema";
 
-export async function createServer(key: string): Promise<Result<string>> {
+export async function createServer(key: string, userId: string): Promise<Result<string>> {
     const res = await fetchServerInfo(key);
     if (!res.ok && res.error !== "Server offline") return {ok: false, error: "Invalid server key"};
 
@@ -16,7 +16,7 @@ export async function createServer(key: string): Promise<Result<string>> {
 
     await db
         .insert(serversTable)
-        .values({slug: slug, key: encryptedKey});
+        .values({slug: slug, key: encryptedKey, userId});
 
     return {ok: true, data: slug};
 }
