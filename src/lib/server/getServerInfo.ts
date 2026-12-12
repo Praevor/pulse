@@ -1,4 +1,5 @@
 import type { Result } from "#lib/types/Result.js";
+import { callERLCapi } from "./ERLCapi";
 
 interface ServerInfo {
     playerCount: string;
@@ -28,11 +29,20 @@ export async function getServerInfo(slug: string): Promise<Result<ServerInfo>> {
     return {ok: true, data: serverCache.info};
 }
 
-async function fetchServerInfo(slug: string): Promise<Result<ServerInfo>> {
+async function fetchServerInfo(key: string): Promise<Result<ServerInfo>> {
+    const res = await callERLCapi(key, "/v2/server", "GET");
+    if (!res.ok) {
+        return res;
+    }
+
+    const body = res.data as {Name?: string, CurrentPlayers?: string, MaxPlayers?: string, JoinKey?: string};
+
+    if (!body.Name || !body.MaxPlayers || !body.JoinKey || !body.CurrentPlayers) return {ok: false, error: "API responded but missing parameters"};
+
     return {ok: true, data: {
-        playerCount: "10",
-        maxPlayers: "60",
-        joinCode: slug,
-        name: "Placeholder"
+        name: body.Name,
+        maxPlayers: body.MaxPlayers,
+        joinCode: body.JoinKey,
+        playerCount: body.CurrentPlayers
     }}
 }
