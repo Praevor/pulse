@@ -3,7 +3,7 @@
     
     <label for="key">Server key</label>
     <br>
-    <input type="password" id="key" class="input w-full my-2" placeholder="Server key" required>
+    <input type="password" name="key" id="key" class="input w-full my-2" placeholder="Server key" required>
     <p class="text-sm text-gray-500">Stored encrypted</p>
 
     <input type="submit" value="Create" class="w-full p-2 bg-green-600 rounded-xl my-2 cursor-pointer hover:bg-green-700 duration-300">
