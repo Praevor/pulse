@@ -25,4 +25,11 @@
             <p>Created at {server.createdAt.toLocaleDateString("en-GB")}</p>
         </div>
     {/each}
+
+    <p class="font-bold">Delete user</p>
+    <p class="text-red-500">This will delete all your servers and user</p>
+    <br>
+    <form action="?/delete" method="POST">
+        <input type="submit" value="Delete" class="rounded-xl p-1 bg-red-500 cursor-pointer hover:bg-red-700 duration-300">
+    </form>
 </div>
