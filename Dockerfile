@@ -8,6 +8,14 @@ RUN pnpm install --frozen-lockfile
 
 COPY . .
 
+ENV DATABASE_URL=postgres://im:a@placeholder:5432/pulse
+ENV API_KEY=test
+ENV SECRET=test
+ENV ORIGIN=http://localhost:1234
+ENV BETTER_AUTH_SECRET=test
+ENV DISCORD_CLIENT_ID=test
+ENV DISCORD_CLIENT_SECRET=test
+
 RUN pnpm build
 
 FROM node:26-slim AS runner
