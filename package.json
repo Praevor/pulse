@@ -55,6 +55,7 @@
 		"#lib/*": "./src/lib/*"
 	},
 	"dependencies": {
+		"@sveltejs/adapter-node": "^6.0.7",
 		"cryptr": "^6.4.0"
 	}
 }
