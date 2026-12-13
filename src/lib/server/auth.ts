@@ -5,6 +5,8 @@ import { sveltekitCookies } from 'better-auth/svelte-kit';
 import { getRequestEvent } from '$app/server';
 import { db } from '#lib/server/db/index.ts';
 import { DISCORD_CLIENT_ID, DISCORD_CLIENT_SECRET } from "$app/env/private";
+import { serversTable } from './db/schema';
+import { eq } from 'drizzle-orm';
 
 export const auth = betterAuth({
 	baseURL: ORIGIN,
@@ -19,6 +21,16 @@ export const auth = betterAuth({
 			mapProfileToUser: (profile) => ({
 				email: `${profile.id}@discord.placeholder.invalid`
 			})
+		}
+	},
+	user: {
+		deleteUser: {
+			enabled: true,
+			beforeDelete: async (user) => {
+				await db
+					.delete(serversTable)
+					.where(eq(serversTable.userId, user.id));
+			}
 		}
 	},
 	plugins: [
