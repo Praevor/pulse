@@ -15,4 +15,10 @@ import './layout.css';
 	<main class="m-3">
 		{@render children()}
 	</main>
+	<footer class="m-3 text-center text-sm text-gray-500">
+		By using Praevor Pulse you agree to our
+		<a href="/terms-of-service.pdf" target="_blank" rel="noopener" class="underline hover:text-neutral-300 duration-300">Terms of Service</a>
+		and
+		<a href="/privacy-policy.pdf" target="_blank" rel="noopener" class="underline hover:text-neutral-300 duration-300">Privacy Policy</a>.
+	</footer>
 </div>
