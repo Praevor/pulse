@@ -36,3 +36,11 @@ jobs:
 
       - name: build
         run: pnpm build
+        env:
+          DATABASE_URL: test
+          API_KEY: test
+          SECRET: test
+          ORIGIN: test
+          BETTER_AUTH_SECRET: test
+          DISCORD_CLIENT_ID: test
+          DISCORD_CLIENT_SECRET: test
