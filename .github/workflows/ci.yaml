@@ -37,7 +37,7 @@ jobs:
       - name: build
         run: pnpm build
         env:
-          DATABASE_URL: test
+          DATABASE_URL: postgres://im:a@placeholder:5432/pulse
           API_KEY: test
           SECRET: test
           ORIGIN: test
