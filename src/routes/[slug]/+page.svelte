@@ -22,4 +22,10 @@
         <p>Join code</p>
         <p class="font-bold text-xl">{data.info.joinCode}</p>
     </div>
+    {#if data.isOwned}
+        <br>
+        <form action="?/delete" method="POST">
+            <input type="submit" value="Delete server" class="w-full bg-red-500 rounded-xl cursor-pointer hover:bg-red-700 duration-300">
+        </form>
+    {/if}
 </div>
