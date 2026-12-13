@@ -11,7 +11,7 @@ export async function createServer(key: string, userId: string): Promise<Result<
         .from(serversTable)
         .where(eq(serversTable.userId, userId));
 
-    if (userServers.length <= 10) return {ok: false, error: "Reached server limt of 10"};
+    if (userServers.length >= 10) return {ok: false, error: "Reached server limt of 10"};
 
     const res = await fetchServerInfo(key);
     if (!res.ok && res.error !== "Server offline") return {ok: false, error: "Invalid server key"};
