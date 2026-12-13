@@ -3,6 +3,13 @@
 	const isOnline = data.info.playerCount !== '0';
 </script>
 
+<svelte:head>
+	<meta
+		name={data.info.name}
+		content={`Players: ${data.info.playerCount}/${data.info.maxPlayers}, Join code: ${data.info.joinCode}`}
+	/>
+</svelte:head>
+
 <div class="mx-auto items-center rounded-xl border border-gray-500 bg-gray-900 p-3 sm:w-sm lg:w-md">
 	<div class="flex items-center">
 		<p class="text-3xl font-bold">{data.info.name}</p>
