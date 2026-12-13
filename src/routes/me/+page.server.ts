@@ -29,6 +29,10 @@ export const actions: Actions = {
             fail(500, {error: String(e)});
         }
 
+        await db
+            .delete(serversTable)
+            .where(eq(serversTable.userId, locals.user.id));
+
         redirect(303, "/")
     }
 }
