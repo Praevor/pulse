@@ -1,10 +1,26 @@
 import { getServerInfo } from "#lib/server/getServerInfo.ts";
-import { error } from "@sveltejs/kit";
-import type {PageServerLoad} from "./$types"
+import { error, fail, redirect } from "@sveltejs/kit";
+import type {Actions, PageServerLoad} from "./$types"
+import { deleteServer } from "#lib/server/deleteServer.ts";
 
 export const load: PageServerLoad = async ({params, locals}) => {
     const serverInfo = await getServerInfo(params.slug);
     if (!serverInfo.ok) return error(500, serverInfo.error);
     const isOwned = locals.user?.id === serverInfo.data.owner;
     return {info: serverInfo.data.server, isOwned}
+}
+
+export const actions: Actions = {
+    delete: async ({locals, params}) => {
+        if (!locals.user) return fail(401, {error: "Not logged in"});
+
+        const serverInfo = await getServerInfo(params.slug);
+        if (!serverInfo.ok) return fail(500, {error: serverInfo.error});
+        if (serverInfo.data.owner !== locals.user.id) return fail(403, {error: "You do not own this server"});
+
+        const res = await deleteServer(params.slug);
+        if (!res.ok) return fail(500, {error: res.error});
+
+        redirect(303, "/");
+    }
 }
