@@ -12,9 +12,9 @@ export const variables = defineEnvVars({
 			'Secret used to sign tokens. For production use 32 characters generated with high entropy. See [Better Auth installation](https://www.better-auth.com/docs/installation).'
 	},
 	DISCORD_CLIENT_ID: {
-		description: "Discord client id for auth"
+		description: 'Discord client id for auth'
 	},
 	DISCORD_CLIENT_SECRET: {
-		description: "Discord client secret for auth"
+		description: 'Discord client secret for auth'
 	}
 });

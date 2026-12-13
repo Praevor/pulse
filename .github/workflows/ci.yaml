@@ -1,0 +1,46 @@
+name: CI
+
+permissions:
+  contents: read
+  actions: read
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12.29.0
+
+      - name: set up node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: 'pnpm'
+
+      - name: set up things
+        run: |
+          pnpm i --frozen-lockfile
+          pnpm sync
+
+      - name: check formatting and lint
+        run: pnpm lint
+
+      - name: build
+        run: pnpm build
+        env:
+          DATABASE_URL: postgres://im:a@placeholder:5432/pulse
+          API_KEY: test
+          SECRET: test
+          ORIGIN: http://localhost:1234
+          BETTER_AUTH_SECRET: test
+          DISCORD_CLIENT_ID: test
+          DISCORD_CLIENT_SECRET: test
