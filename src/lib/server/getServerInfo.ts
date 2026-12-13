@@ -51,14 +51,14 @@ export async function fetchServerInfo(key: string): Promise<Result<ServerInfo>> 
         return res;
     }
 
-    const body = res.data as {Name?: string, CurrentPlayers?: string, MaxPlayers?: string, JoinKey?: string};
+    const body = res.data as {Name?: string, CurrentPlayers?: number, MaxPlayers?: number, JoinKey?: string};
 
-    if (!body.Name || !body.MaxPlayers || !body.JoinKey || !body.CurrentPlayers) return {ok: false, error: "API responded but missing parameters"};
+    if (!body.Name || !body.JoinKey || body.MaxPlayers === undefined || body.CurrentPlayers === undefined) return {ok: false, error: "API responded but missing parameters"};
 
     return {ok: true, data: {
         name: body.Name,
-        maxPlayers: body.MaxPlayers,
+        maxPlayers: String(body.MaxPlayers),
         joinCode: body.JoinKey,
-        playerCount: body.CurrentPlayers
+        playerCount: String(body.CurrentPlayers)
     }}
 }
