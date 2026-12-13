@@ -32,4 +32,4 @@ services:
       retries: 10
 
 volumes:
-  praevor_db:
+  pulse_db:
