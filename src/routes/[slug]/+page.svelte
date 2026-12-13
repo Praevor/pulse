@@ -3,7 +3,7 @@
     const isOnline = data.info.playerCount !== "0"
 </script>
 
-<div class="border border-gray-500 p-3 items-center mx-auto rounded-xl bg-gray-900 w-md">
+<div class="border border-gray-500 p-3 items-center mx-auto rounded-xl bg-gray-900 lg:w-md sm:w-sm">
     <div class="flex items-center">
         <p class="font-bold text-3xl">{data.info.name}</p>
         <div class="p-0.5 ml-auto rounded-full bg-gray-500 flex items-center">
