@@ -2,7 +2,7 @@
     let {form} = $props()
 </script>
 
-<form action="?/new" method="POST" class="border border-gray-500 p-3 mx-auto rounded-xl bg-gray-900 w-md">
+<form action="?/new" method="POST" class="border border-gray-500 p-3 mx-auto rounded-xl bg-gray-900 lg:w-md sm:w-sm">
     <p class="text-2xl font-bold">Create your status page</p>
     
     <label for="key">Server key</label>
