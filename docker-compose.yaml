@@ -1,0 +1,35 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://$pulse:$pulse@db:5432/pulse
+      API_KEY:
+      SECRET:
+      ORIGIN:
+      BETTER_AUTH_SECRET:
+      DISCORD_CLIENT_ID:
+      DISCORD_CLIENT_SECRET:
+    ports:
+      - '${PORT:-3000}:3000'
+
+  db:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: pulse
+      POSTGRES_PASSWORD: pulse
+      POSTGRES_DB: praevor
+    volumes:
+      - pulse_db:/var/lib/postgresql
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U pulse -d pulse']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  praevor_db:
