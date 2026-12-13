@@ -6,7 +6,7 @@ services:
       db:
         condition: service_healthy
     environment:
-      DATABASE_URL: postgresql://$pulse:$pulse@db:5432/pulse
+      DATABASE_URL: postgresql://pulse:pulse@db:5432/praevor
       API_KEY:
       SECRET:
       ORIGIN:
@@ -22,7 +22,7 @@ services:
     environment:
       POSTGRES_USER: pulse
       POSTGRES_PASSWORD: pulse
-      POSTGRES_DB: praevor
+      POSTGRES_DB: pulse
     volumes:
       - pulse_db:/var/lib/postgresql
     healthcheck:
