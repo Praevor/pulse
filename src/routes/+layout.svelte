@@ -1,6 +1,6 @@
 <script lang="ts">
 	import Navbar from '#lib/components/Navbar.svelte';
-import './layout.css';
+	import './layout.css';
 
 	let { children } = $props();
 </script>
@@ -17,8 +17,22 @@ import './layout.css';
 	</main>
 	<footer class="m-3 text-center text-sm text-gray-500">
 		By using Praevor Pulse you agree to our
-		<a href="/terms-of-service.pdf" target="_blank" rel="noopener" class="underline hover:text-neutral-300 duration-300">Terms of Service</a>
+		<a
+			href="/terms-of-service.pdf"
+			target="_blank"
+			rel="noopener"
+			class="underline duration-300 hover:text-neutral-300"
+		>
+			Terms of Service
+		</a>
 		and
-		<a href="/privacy-policy.pdf" target="_blank" rel="noopener" class="underline hover:text-neutral-300 duration-300">Privacy Policy</a>.
+		<a
+			href="/privacy-policy.pdf"
+			target="_blank"
+			rel="noopener"
+			class="underline duration-300 hover:text-neutral-300"
+		>
+			Privacy Policy
+		</a>.
 	</footer>
 </div>

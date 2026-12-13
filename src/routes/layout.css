@@ -1,9 +1,9 @@
 @import 'tailwindcss';
 
 body {
-    @apply bg-gray-800 text-neutral-300
+	@apply bg-gray-800 text-neutral-300;
 }
 
 .input {
-    @apply p-1 border border-gray-600 rounded-xl bg-gray-700
+	@apply rounded-xl border border-gray-600 bg-gray-700 p-1;
 }

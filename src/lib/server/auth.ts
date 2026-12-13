@@ -4,7 +4,7 @@ import { drizzleAdapter } from 'better-auth/adapters/drizzle';
 import { sveltekitCookies } from 'better-auth/svelte-kit';
 import { getRequestEvent } from '$app/server';
 import { db } from '#lib/server/db/index.ts';
-import { DISCORD_CLIENT_ID, DISCORD_CLIENT_SECRET } from "$app/env/private";
+import { DISCORD_CLIENT_ID, DISCORD_CLIENT_SECRET } from '$app/env/private';
 
 export const auth = betterAuth({
 	baseURL: ORIGIN,
@@ -15,7 +15,7 @@ export const auth = betterAuth({
 			clientId: DISCORD_CLIENT_ID,
 			clientSecret: DISCORD_CLIENT_SECRET,
 			disableDefaultScope: true,
-			scope: ["identify"],
+			scope: ['identify'],
 			mapProfileToUser: (profile) => ({
 				email: `${profile.id}@discord.placeholder.invalid`
 			})
@@ -26,7 +26,5 @@ export const auth = betterAuth({
 			enabled: true
 		}
 	},
-	plugins: [
-		sveltekitCookies(getRequestEvent)
-	]
+	plugins: [sveltekitCookies(getRequestEvent)]
 });
