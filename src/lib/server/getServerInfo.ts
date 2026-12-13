@@ -16,7 +16,7 @@ interface ServerInfo {
 const cache = new Map<string, {updateAt: Date, info: ServerInfo}>();
 export const cryptr = new Cryptr(SECRET);
 
-export async function getServerInfo(slug: string): Promise<Result<ServerInfo>> {
+export async function getServerInfo(slug: string): Promise<Result<{server: ServerInfo, owner: string}>> {
     const [server] = await db
         .select()
         .from(serversTable)
@@ -32,17 +32,17 @@ export async function getServerInfo(slug: string): Promise<Result<ServerInfo>> {
         const serverInfo = await fetchServerInfo(key);
         if (!serverInfo.ok) return serverInfo;
         cache.set(slug, {updateAt: new Date(Date.now() + 10_000), info: serverInfo.data});
-        return {ok: true, data: serverInfo.data};
+        return {ok: true, data: {server: serverInfo.data, owner: server.userId}};
     }
     const now = new Date();
     if (serverCache.updateAt.getTime() <= now.getTime()) {
         const serverInfo = await fetchServerInfo(key);
         if (!serverInfo.ok) return serverInfo;
         cache.set(slug, {updateAt: new Date(Date.now() + 10_000), info: serverInfo.data});
-        return {ok: true, data: serverInfo.data};
+        return {ok: true, data: {server: serverInfo.data, owner: server.userId}};
     }
 
-    return {ok: true, data: serverCache.info};
+    return {ok: true, data: {server: serverCache.info, owner: server.userId}};
 }
 
 export async function fetchServerInfo(key: string): Promise<Result<ServerInfo>> {
