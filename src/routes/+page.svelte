@@ -1,5 +1,9 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import { page } from '$app/state';
+
+	const description =
+		'Praevor Pulse gives your ER:LC server a live status page with player count, online status and join code.';
 
 	const features = [
 		{
@@ -27,10 +31,12 @@
 </script>
 
 <svelte:head>
-	<meta
-		name="description"
-		content="Praevor Pulse gives your ER:LC server a live status page with player count, online status and join code."
-	/>
+	<meta name="description" content={description} />
+	<meta property="og:site_name" content="Praevor Pulse" />
+	<meta property="og:type" content="website" />
+	<meta property="og:title" content="Praevor Pulse" />
+	<meta property="og:description" content={description} />
+	<meta property="og:image" content={`${page.url.origin}/logo.png`} />
 </svelte:head>
 
 <section class="mx-auto grid max-w-5xl items-center gap-10 px-2 py-12 md:grid-cols-2 md:py-20">
