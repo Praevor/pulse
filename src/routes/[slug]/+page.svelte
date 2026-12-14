@@ -1,13 +1,19 @@
 <script lang="ts">
+	import { page } from '$app/state';
 	let { data } = $props();
 	const isOnline = data.info.playerCount !== '0';
+	const description = `${isOnline ? 'Online' : 'Offline'} - Players: ${data.info.playerCount}/${data.info.maxPlayers} - Join code: ${data.info.joinCode}`;
 </script>
 
 <svelte:head>
-	<meta
-		name={data.info.name}
-		content={`Players: ${data.info.playerCount}/${data.info.maxPlayers}, Join code: ${data.info.joinCode}`}
-	/>
+	<title>{data.info.name} | Praevor Pulse</title>
+	<meta name="description" content={description} />
+	<meta property="og:site_name" content="Praevor Pulse" />
+	<meta property="og:type" content="website" />
+	<meta property="og:title" content={data.info.name} />
+	<meta property="og:description" content={description} />
+	<meta property="og:image" content={`${page.url.origin}/logo.png`} />
+	<meta name="theme-color" content={isOnline ? '#4ade80' : '#6b7280'} />
 </svelte:head>
 
 <div class="mx-auto items-center rounded-xl border border-gray-500 bg-gray-900 p-3 sm:w-sm lg:w-md">
