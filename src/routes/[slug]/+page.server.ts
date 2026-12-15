@@ -2,8 +2,12 @@ import { getServerInfo } from '#lib/server/getServerInfo.ts';
 import { error, fail, redirect } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
 import { deleteServer } from '#lib/server/deleteServer.ts';
+import { serverPageLimiter } from '#lib/server/rateLimiter.ts';
 
-export const load: PageServerLoad = async ({ params, locals }) => {
+export const load: PageServerLoad = async (event) => {
+	const { params, locals } = event;
+	if (await serverPageLimiter.isLimited(event)) return error(429, 'Rate limited');
+
 	const serverInfo = await getServerInfo(params.slug);
 	if (!serverInfo.ok) return error(500, serverInfo.error);
 	const isOwned = locals.user?.id === serverInfo.data.owner;

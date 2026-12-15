@@ -1,13 +1,17 @@
 import { error, fail, redirect } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
 import { createServer } from '#lib/server/createServer.ts';
+import { newServerLimiter } from '#lib/server/rateLimiter.ts';
 
 export const load: PageServerLoad = async ({ locals }) => {
 	if (!locals.user) return error(401, 'Not logged in');
 };
 
 export const actions: Actions = {
-	new: async ({ request, locals }) => {
+	new: async (event) => {
+		const { request, locals } = event;
+		if (await newServerLimiter.isLimited(event)) return error(429, 'Rate limited');
+
 		if (!locals.user) return error(401, 'Not logged in');
 
 		const formData = await request.formData();
