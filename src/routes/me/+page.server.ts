@@ -26,7 +26,7 @@ export const actions: Actions = {
 				headers: request.headers
 			});
 		} catch (e) {
-			fail(500, { error: String(e) });
+			return fail(500, { error: String(e) });
 		}
 
 		await db.delete(serversTable).where(eq(serversTable.userId, locals.user.id));
