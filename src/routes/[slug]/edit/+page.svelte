@@ -1,0 +1,31 @@
+<script lang="ts">
+	import { resolve } from '$app/paths';
+	import { page } from '$app/state';
+
+	let { data } = $props();
+	let server = $derived(data.server);
+</script>
+
+<div class="text-center">
+	<p class="text-xl font-bold">
+		Editing <a href={resolve('/[slug]', { slug: server.slug })} class="text-blue-500 underline">
+			{page.url.host}/{server.slug}
+		</a>
+	</p>
+	<p class="text-sm text-gray-500">
+		Note: You can request a custom slug at namelesss@thenamelessdev.com if you are a big server
+	</p>
+
+	<form action="?/edit">
+		<p class="font-bold">Edit API key</p>
+		<label for="key">New key:</label>
+		<br />
+		<input type="text" id="key" name="key" class="input" placeholder="New API key" required />
+		<br />
+		<input
+			type="submit"
+			value="Update key"
+			class="m-3 cursor-pointer rounded-xl bg-green-500 p-1 duration-300 hover:bg-green-600"
+		/>
+	</form>
+</div>
