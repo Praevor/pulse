@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	let { data } = $props();
 	const isOnline = data.info.playerCount !== '0';
@@ -20,7 +21,16 @@
 	<div class="flex items-center">
 		<p class="text-3xl font-bold">{data.info.name}</p>
 		{#if data.isOwned}
-			<img src="/crown.svg" alt="owned" width="35" title="owned" />
+			<a href={resolve('/[slug]/edit', { slug: page.params.slug! })}>
+				<img
+					src="/edit.svg"
+					alt="edit"
+					width="30"
+					class="ml-2 cursor-pointer"
+					title="Edit server"
+					style="filter: brightness(0) invert(1);"
+				/>
+			</a>
 		{/if}
 		<div class="ml-auto flex items-center rounded-full bg-gray-500 p-0.5">
 			<div
