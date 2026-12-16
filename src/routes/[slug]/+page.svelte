@@ -54,14 +54,4 @@
 		<p>Join code</p>
 		<p class="text-xl font-bold">{data.info.joinCode}</p>
 	</div>
-	{#if data.isOwned}
-		<br />
-		<form action="?/delete" method="POST">
-			<input
-				type="submit"
-				value="Delete server"
-				class="w-full cursor-pointer rounded-xl bg-red-500 duration-300 hover:bg-red-700"
-			/>
-		</form>
-	{/if}
 </div>
