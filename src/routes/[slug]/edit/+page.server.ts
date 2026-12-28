@@ -1,10 +1,11 @@
 import { newServerLimiter, serverPageLimiter } from '#lib/server/rateLimiter.ts';
-import { error, fail } from '@sveltejs/kit';
+import { error, fail, redirect } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
 import { db } from '#lib/server/db/index.ts';
 import { serversTable } from '#lib/server/db/schema.ts';
 import { eq } from 'drizzle-orm';
 import { cryptr, fetchServerInfo } from '#lib/server/getServerInfo.ts';
+import { deleteServer } from '#lib/server/deleteServer.ts';
 
 export const load: PageServerLoad = async (event) => {
 	const { params, locals } = event;
@@ -50,5 +51,21 @@ export const actions: Actions = {
 			.where(eq(serversTable.slug, params.slug));
 
 		return {edit:{ message: 'Updated!' }};
+	},
+	delete: async ({params, locals}) => {
+		if (!locals.user) return error(401, 'Not logged in');
+
+		const [server] = await db
+			.select()
+			.from(serversTable)
+			.where(eq(serversTable.slug, params.slug))
+			.limit(1);
+
+		if (!server) return error(404, 'Server not found');
+		if (server.userId !== locals.user.id) return error(403, 'Not your server');
+
+		const res = await deleteServer(params.slug);
+		if (!res.ok) return fail(500, {delete:{error:res.error}});
+		return redirect(303, "/me");
 	}
 };
