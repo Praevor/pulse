@@ -28,12 +28,12 @@
 			value="Update key"
 			class="m-3 cursor-pointer rounded-xl bg-green-500 p-1 duration-300 hover:bg-green-600"
 		/>
-		
+
 		{#if form}
-			<br>
+			<br />
 			{#if form.error}
 				<p class="text-red-500">{form.error}</p>
-				{:else}
+			{:else}
 				<p>{form.message}</p>
 			{/if}
 		{/if}

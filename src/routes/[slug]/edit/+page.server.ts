@@ -22,33 +22,33 @@ export const load: PageServerLoad = async (event) => {
 
 export const actions: Actions = {
 	edit: async (event) => {
-		const {request, locals, params} = event;
-		if (await newServerLimiter.isLimited(event)) return fail(429, {error: "Rate limited"});
-		if (!locals.user) return error(401, "Not logged in");
-		
+		const { request, locals, params } = event;
+		if (await newServerLimiter.isLimited(event)) return fail(429, { error: 'Rate limited' });
+		if (!locals.user) return error(401, 'Not logged in');
+
 		const [server] = await db
 			.select()
 			.from(serversTable)
 			.where(eq(serversTable.slug, params.slug))
 			.limit(1);
 
-		if (!server) return error(404, "Server not found");
-		if (server.userId !== locals.user.id) return error(403, "Not your server");
+		if (!server) return error(404, 'Server not found');
+		if (server.userId !== locals.user.id) return error(403, 'Not your server');
 
 		const formData = await request.formData();
-		const newKey = await formData.get("key") as string | null;
-		if (!newKey) return fail(400, {error: "No key provided"});
+		const newKey = (await formData.get('key')) as string | null;
+		if (!newKey) return fail(400, { error: 'No key provided' });
 
 		const serverInfo = await fetchServerInfo(newKey);
-		if (!serverInfo.ok) return fail(400, {error: "Invalid server key"});
-		
+		if (!serverInfo.ok) return fail(400, { error: 'Invalid server key' });
+
 		const encryptedKey = cryptr.encrypt(newKey);
 
 		await db
 			.update(serversTable)
-			.set({key: encryptedKey})
+			.set({ key: encryptedKey })
 			.where(eq(serversTable.slug, params.slug));
-		
-		return {message: "Updated!"};
+
+		return { message: 'Updated!' };
 	}
-}
+};
