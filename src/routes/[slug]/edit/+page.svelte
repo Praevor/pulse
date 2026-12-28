@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { enhance } from '$app/forms';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 
@@ -16,7 +17,7 @@
 		Note: You can request a custom slug at namelesss@thenamelessdev.com if you are a big server
 	</p>
 
-	<form action="?/edit">
+	<form action="?/edit" use:enhance>
 		<p class="font-bold">Edit API key</p>
 		<label for="key">New key:</label>
 		<br />
