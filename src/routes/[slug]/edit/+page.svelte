@@ -17,7 +17,7 @@
 		Note: You can request a custom slug at namelesss@thenamelessdev.com if you are a big server
 	</p>
 
-	<form action="?/edit" use:enhance>
+	<form action="?/edit" method="POST" use:enhance>
 		<p class="font-bold">Edit API key</p>
 		<label for="key">New key:</label>
 		<br />
