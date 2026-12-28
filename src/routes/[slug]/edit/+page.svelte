@@ -29,12 +29,12 @@
 			class="m-3 cursor-pointer rounded-xl bg-green-500 p-1 duration-300 hover:bg-green-600"
 		/>
 
-		{#if form}
+		{#if form?.edit}
 			<br />
-			{#if form.error}
-				<p class="text-red-500">{form.error}</p>
+			{#if "error" in form.edit}
+				<p class="text-red-500">{form.edit.error}</p>
 			{:else}
-				<p>{form.message}</p>
+				<p>{form.edit.message}</p>
 			{/if}
 		{/if}
 	</form>

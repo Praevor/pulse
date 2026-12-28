@@ -23,7 +23,7 @@ export const load: PageServerLoad = async (event) => {
 export const actions: Actions = {
 	edit: async (event) => {
 		const { request, locals, params } = event;
-		if (await newServerLimiter.isLimited(event)) return fail(429, { error: 'Rate limited' });
+		if (await newServerLimiter.isLimited(event)) return fail(429, {edit:{ error: 'Rate limited' }});
 		if (!locals.user) return error(401, 'Not logged in');
 
 		const [server] = await db
@@ -37,10 +37,10 @@ export const actions: Actions = {
 
 		const formData = await request.formData();
 		const newKey = (await formData.get('key')) as string | null;
-		if (!newKey) return fail(400, { error: 'No key provided' });
+		if (!newKey) return fail(400, {edit:{error: 'No key provided'}});
 
 		const serverInfo = await fetchServerInfo(newKey);
-		if (!serverInfo.ok) return fail(400, { error: 'Invalid server key' });
+		if (!serverInfo.ok) return fail(400, {edit:{ error: 'Invalid server key' }});
 
 		const encryptedKey = cryptr.encrypt(newKey);
 
@@ -49,6 +49,6 @@ export const actions: Actions = {
 			.set({ key: encryptedKey })
 			.where(eq(serversTable.slug, params.slug));
 
-		return { message: 'Updated!' };
+		return {edit:{ message: 'Updated!' }};
 	}
 };
