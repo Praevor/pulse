@@ -21,7 +21,7 @@
 		<p class="font-bold">Edit API key</p>
 		<label for="key">New key:</label>
 		<br />
-		<input type="text" id="key" name="key" class="input" placeholder="New API key" required />
+		<input type="password" id="key" name="key" class="input" placeholder="New API key" required />
 		<br />
 		<input
 			type="submit"
