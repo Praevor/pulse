@@ -24,7 +24,8 @@ export const load: PageServerLoad = async (event) => {
 export const actions: Actions = {
 	edit: async (event) => {
 		const { request, locals, params } = event;
-		if (await newServerLimiter.isLimited(event)) return fail(429, {edit:{ error: 'Rate limited' }});
+		if (await newServerLimiter.isLimited(event))
+			return fail(429, { edit: { error: 'Rate limited' } });
 		if (!locals.user) return error(401, 'Not logged in');
 
 		const [server] = await db
@@ -38,10 +39,10 @@ export const actions: Actions = {
 
 		const formData = await request.formData();
 		const newKey = (await formData.get('key')) as string | null;
-		if (!newKey) return fail(400, {edit:{error: 'No key provided'}});
+		if (!newKey) return fail(400, { edit: { error: 'No key provided' } });
 
 		const serverInfo = await fetchServerInfo(newKey);
-		if (!serverInfo.ok) return fail(400, {edit:{ error: 'Invalid server key' }});
+		if (!serverInfo.ok) return fail(400, { edit: { error: 'Invalid server key' } });
 
 		const encryptedKey = cryptr.encrypt(newKey);
 
@@ -50,9 +51,9 @@ export const actions: Actions = {
 			.set({ key: encryptedKey })
 			.where(eq(serversTable.slug, params.slug));
 
-		return {edit:{ message: 'Updated!' }};
+		return { edit: { message: 'Updated!' } };
 	},
-	delete: async ({params, locals}) => {
+	delete: async ({ params, locals }) => {
 		if (!locals.user) return error(401, 'Not logged in');
 
 		const [server] = await db
@@ -65,7 +66,7 @@ export const actions: Actions = {
 		if (server.userId !== locals.user.id) return error(403, 'Not your server');
 
 		const res = await deleteServer(params.slug);
-		if (!res.ok) return fail(500, {delete:{error:res.error}});
-		return redirect(303, "/me");
+		if (!res.ok) return fail(500, { delete: { error: res.error } });
+		return redirect(303, '/me');
 	}
 };

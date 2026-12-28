@@ -31,20 +31,24 @@
 
 		{#if form?.edit}
 			<br />
-			{#if "error" in form.edit}
+			{#if 'error' in form.edit}
 				<p class="text-red-500">{form.edit.error}</p>
 			{:else}
 				<p>{form.edit.message}</p>
 			{/if}
 		{/if}
 	</form>
-	<br>
+	<br />
 
 	<form action="?/delete" method="POST" use:enhance>
-		<input type="submit" value="Delete server" class="p-0.5 rounded-xl bg-red-500 cursor-pointer hover:bg-red-700 duration-300">
+		<input
+			type="submit"
+			value="Delete server"
+			class="cursor-pointer rounded-xl bg-red-500 p-0.5 duration-300 hover:bg-red-700"
+		/>
 		{#if form?.delete}
-			<br>
-			{#if "error" in form.delete}
+			<br />
+			{#if 'error' in form.delete}
 				<p class="text-red-500">{form.delete.error}</p>
 			{/if}
 		{/if}
