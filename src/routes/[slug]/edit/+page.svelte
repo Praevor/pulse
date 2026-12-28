@@ -42,5 +42,11 @@
 
 	<form action="?/delete" method="POST" use:enhance>
 		<input type="submit" value="Delete server" class="p-0.5 rounded-xl bg-red-500 cursor-pointer hover:bg-red-700 duration-300">
+		{#if form?.delete}
+			<br>
+			{#if "error" in form.delete}
+				<p class="text-red-500">{form.delete.error}</p>
+			{/if}
+		{/if}
 	</form>
 </div>
