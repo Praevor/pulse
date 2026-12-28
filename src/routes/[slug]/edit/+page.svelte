@@ -38,4 +38,9 @@
 			{/if}
 		{/if}
 	</form>
+	<br>
+
+	<form action="?/delete" method="POST" use:enhance>
+		<input type="submit" value="Delete server" class="p-0.5 rounded-xl bg-red-500 cursor-pointer hover:bg-red-700 duration-300">
+	</form>
 </div>
