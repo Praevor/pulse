@@ -8,10 +8,10 @@ export const load: PageServerLoad = async (event) => {
 	const { params, locals } = event;
 	if (await serverPageLimiter.isLimited(event)) return error(429, 'Rate limited');
 
-  const serverInfo = await getServerInfo(params.slug);
-  if (!serverInfo.ok) {
-    if (serverInfo.error === "Server not found") return error(404, serverInfo.error);
-    return error(500, serverInfo.error);
+	const serverInfo = await getServerInfo(params.slug);
+	if (!serverInfo.ok) {
+		if (serverInfo.error === 'Server not found') return error(404, serverInfo.error);
+		return error(500, serverInfo.error);
 	}
 	const isOwned = locals.user?.id === serverInfo.data.owner;
 	return { info: serverInfo.data.server, isOwned };

@@ -17,7 +17,7 @@ export const GET: RequestHandler = async (event) => {
 	const server = await getServerInfo(params.slug);
 	if (!server.ok)
 		return new Response(JSON.stringify({ error: server.error }), {
-			status: server.error === "Server not found" ? 404 : 500,
+			status: server.error === 'Server not found' ? 404 : 500,
 			headers: { 'Content-Type': 'application/json' }
 		});
 	return new Response(JSON.stringify(server.data.server), {
