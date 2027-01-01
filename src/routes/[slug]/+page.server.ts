@@ -14,7 +14,7 @@ export const load: PageServerLoad = async (event) => {
 		return error(500, serverInfo.error);
 	}
 	const isOwned = locals.user?.id === serverInfo.data.owner;
-	return { info: serverInfo.data.server, isOwned };
+	return { info: serverInfo.data.server, isOwned, discordInvite: serverInfo.data.discordInvite };
 };
 
 export const actions: Actions = {

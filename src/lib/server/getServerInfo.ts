@@ -18,7 +18,7 @@ export const cryptr = new Cryptr(SECRET);
 
 export async function getServerInfo(
 	slug: string
-): Promise<Result<{ server: ServerInfo; owner: string }>> {
+): Promise<Result<{ server: ServerInfo; owner: string; discordInvite: string | null }>> {
 	const [server] = await db.select().from(serversTable).where(eq(serversTable.slug, slug)).limit(1);
 
 	if (!server) return { ok: false, error: 'Server not found' };
@@ -30,17 +30,26 @@ export async function getServerInfo(
 		const serverInfo = await fetchServerInfo(key);
 		if (!serverInfo.ok) return serverInfo;
 		cache.set(slug, { updateAt: new Date(Date.now() + 10_000), info: serverInfo.data });
-		return { ok: true, data: { server: serverInfo.data, owner: server.userId } };
+		return {
+			ok: true,
+			data: { server: serverInfo.data, owner: server.userId, discordInvite: server.discordInvite }
+		};
 	}
 	const now = new Date();
 	if (serverCache.updateAt.getTime() <= now.getTime()) {
 		const serverInfo = await fetchServerInfo(key);
 		if (!serverInfo.ok) return serverInfo;
 		cache.set(slug, { updateAt: new Date(Date.now() + 10_000), info: serverInfo.data });
-		return { ok: true, data: { server: serverInfo.data, owner: server.userId } };
+		return {
+			ok: true,
+			data: { server: serverInfo.data, owner: server.userId, discordInvite: server.discordInvite }
+		};
 	}
 
-	return { ok: true, data: { server: serverCache.info, owner: server.userId } };
+	return {
+		ok: true,
+		data: { server: serverCache.info, owner: server.userId, discordInvite: server.discordInvite }
+	};
 }
 
 export async function fetchServerInfo(key: string): Promise<Result<ServerInfo>> {
