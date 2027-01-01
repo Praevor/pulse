@@ -11,7 +11,11 @@ export const load: PageServerLoad = async (event) => {
 	const { params, locals } = event;
 	if (await serverPageLimiter.isLimited(event)) return error(429, 'Rate limited');
 	const [server] = await db
-		.select({ slug: serversTable.slug, userId: serversTable.userId })
+		.select({
+			slug: serversTable.slug,
+			userId: serversTable.userId,
+			discordInvite: serversTable.discordInvite
+		})
 		.from(serversTable)
 		.where(eq(serversTable.slug, params.slug))
 		.limit(1);
