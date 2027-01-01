@@ -54,4 +54,14 @@
 		<p>Join code</p>
 		<p class="text-xl font-bold">{data.info.joinCode}</p>
 	</div>
+	{#if data.discordInvite}
+		<br />
+		<a
+			href={`https://discord.gg/${data.discordInvite}`}
+			class="block w-full rounded-xl bg-blue-600 p-1 text-center duration-300 hover:bg-blue-800"
+			target="_blank"
+		>
+			Join Discord
+		</a>
+	{/if}
 </div>
