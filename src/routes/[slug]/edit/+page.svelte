@@ -49,7 +49,6 @@
 			class="input"
 			placeholder="discord.gg/MQFV52pFAQ"
 			value={server.discordInvite}
-			required
 		/>
 		<br />
 		<input

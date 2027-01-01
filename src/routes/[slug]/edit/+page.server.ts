@@ -77,13 +77,6 @@ export const actions: Actions = {
 		if (!locals.user) return error(401, 'Not logged in');
 		const formData = await request.formData();
 		const invite = formData.get('invite') as string | null;
-		if (!invite) return fail(400, { discord: { error: 'No invite provided' } });
-
-		const inviteRegex =
-			/^(?:(?:https?:\/\/)?(?:www\.)?(?:discord\.gg|discord\.com\/invite)\/)?([a-zA-Z0-9]{1,25})\/?$/;
-		const match = invite.trim().match(inviteRegex);
-		const code = match?.[1];
-		if (!code) return fail(400, { discord: { error: 'Invalid invite' } });
 
 		const [server] = await db
 			.select()
@@ -92,6 +85,20 @@ export const actions: Actions = {
 			.limit(1);
 		if (!server) return fail(404, { discord: { error: 'Server not found' } });
 		if (server.userId !== locals.user.id) return error(403, 'Not your server');
+
+		if (!invite) {
+			await db
+				.update(serversTable)
+				.set({ discordInvite: null })
+				.where(eq(serversTable.slug, params.slug));
+			return { discord: { message: 'Invite removed' } };
+		}
+
+		const inviteRegex =
+			/^(?:(?:https?:\/\/)?(?:www\.)?(?:discord\.gg|discord\.com\/invite)\/)?([a-zA-Z0-9]{1,25})\/?$/;
+		const match = invite.trim().match(inviteRegex);
+		const code = match?.[1];
+		if (!code) return fail(400, { discord: { error: 'Invalid invite' } });
 
 		await db
 			.update(serversTable)
