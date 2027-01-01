@@ -12,10 +12,10 @@ export const GET: RequestHandler = async (event) => {
 	if (!server.ok) return error(server.error === 'Server not found' ? 404 : 500, server.error);
 	const serverData = server.data.server;
 	const svg = makeSvg(
-		serverData.name,
+		escape(serverData.name),
 		Number(serverData.playerCount),
 		Number(serverData.maxPlayers),
-		serverData.joinCode
+		escape(serverData.joinCode)
 	);
 
 	return new Response(svg, {
@@ -38,4 +38,8 @@ function makeSvg(server: string, players: number, maxPlayers: number, joinCode: 
     <text x="24" y="175" font-size="20" font-weight="bold">${joinCode}</text>
   </svg>
 `;
+}
+
+function escape(text: string) {
+	return text.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 }
