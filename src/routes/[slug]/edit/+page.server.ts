@@ -98,6 +98,6 @@ export const actions: Actions = {
 			.set({ discordInvite: code })
 			.where(eq(serversTable.slug, params.slug));
 
-		return { discord: { message: 'Set invite' } };
+		return { discord: { message: 'Invite set' } };
 	}
 };
