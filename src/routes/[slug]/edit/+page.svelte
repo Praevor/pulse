@@ -57,6 +57,15 @@
 			value="Set invite"
 			class="m-3 cursor-pointer rounded-xl bg-green-500 p-1 duration-300 hover:bg-green-600"
 		/>
+
+		{#if form?.discord}
+			<br />
+			{#if 'error' in form.discord}
+				<p class="text-red-500">{form.discord.error}</p>
+			{:else}
+				<p>{form.discord.message}</p>
+			{/if}
+		{/if}
 	</form>
 
 	<br />
