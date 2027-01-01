@@ -47,7 +47,7 @@
 			type="text"
 			name="invite"
 			class="input"
-			placeholder="discord.gg/MQFV52pFAQ"
+			placeholder="discord.gg/vdHwumGRTa"
 			value={server.discordInvite}
 		/>
 		<br />
