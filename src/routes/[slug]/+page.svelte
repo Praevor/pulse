@@ -3,7 +3,7 @@
 	import { page } from '$app/state';
 	let { data } = $props();
 	const isOnline = data.info.playerCount !== '0';
-	const description = `${isOnline ? 'Online' : 'Offline'} - Players: ${data.info.playerCount}/${data.info.maxPlayers} - Join code: ${data.info.joinCode}`;
+	const description = `${isOnline ? 'Online' : 'Offline'} - Players: ${data.info.playerCount}/${data.info.maxPlayers} - Join code: ${data.info.joinCode} ${data.discordInvite ? `- Discord Invite: discord.gg/${data.discordInvite}` : ''}`;
 </script>
 
 <svelte:head>
