@@ -40,6 +40,27 @@
 	</form>
 	<br />
 
+	<form action="?/discord" method="post" use:enhance>
+		<p class="font-bold">Set Discord invite</p>
+
+		<input
+			type="text"
+			name="invite"
+			class="input"
+			placeholder="discord.gg/MQFV52pFAQ"
+			value={server.discordInvite}
+			required
+		/>
+		<br />
+		<input
+			type="submit"
+			value="Set invite"
+			class="m-3 cursor-pointer rounded-xl bg-green-500 p-1 duration-300 hover:bg-green-600"
+		/>
+	</form>
+
+	<br />
+
 	<form action="?/delete" method="POST" use:enhance>
 		<input
 			type="submit"
