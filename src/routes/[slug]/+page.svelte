@@ -17,6 +17,10 @@
 	<meta name="theme-color" content={isOnline ? '#4ade80' : '#6b7280'} />
 </svelte:head>
 
+<a href={resolve('/')} class="absolute m-2 flex rounded-full bg-gray-900 p-2 font-bold">
+	<img src="logo.png" alt="logo" class="mr-2 w-6" />
+	Pulse
+</a>
 <div class="mx-auto items-center rounded-xl border border-gray-500 bg-gray-900 p-3 sm:w-sm lg:w-md">
 	<div class="flex items-center">
 		<p class="text-3xl font-bold">{data.info.name}</p>
