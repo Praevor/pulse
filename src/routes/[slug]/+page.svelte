@@ -69,3 +69,10 @@
 		</a>
 	{/if}
 </div>
+<br />
+<div class="mx-auto flex w-fit space-x-2 rounded-full bg-gray-900 p-2 text-center">
+	<a href={resolve('/')}>Powered by <span class="font-bold">Praevor Pulse</span></a>
+	|
+	<a href="/terms-of-service.pdf" target="_blank" class="ml-2 underline">Terms</a>
+	<a href="/privacy-policy.pdf" target="_blank" class="underline">Privacy</a>
+</div>
