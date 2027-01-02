@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Navbar from '#lib/components/Navbar.svelte';
+	import { page } from '$app/state';
 	import './layout.css';
 
 	let { children } = $props();
@@ -11,28 +12,32 @@
 </svelte:head>
 
 <div>
-	<Navbar />
+	{#if page.route.id !== '/[slug]'}
+		<Navbar />
+	{/if}
 	<main class="m-3">
 		{@render children()}
 	</main>
-	<footer class="m-3 text-center text-sm text-gray-500">
-		By using Praevor Pulse you agree to our
-		<a
-			href="/terms-of-service.pdf"
-			target="_blank"
-			rel="noopener"
-			class="underline duration-300 hover:text-neutral-300"
-		>
-			Terms of Service
-		</a>
-		and
-		<a
-			href="/privacy-policy.pdf"
-			target="_blank"
-			rel="noopener"
-			class="underline duration-300 hover:text-neutral-300"
-		>
-			Privacy Policy
-		</a>.
-	</footer>
+	{#if page.route.id !== '/[slug]'}
+		<footer class="m-3 text-center text-sm text-gray-500">
+			By using Praevor Pulse you agree to our
+			<a
+				href="/terms-of-service.pdf"
+				target="_blank"
+				rel="noopener"
+				class="underline duration-300 hover:text-neutral-300"
+			>
+				Terms of Service
+			</a>
+			and
+			<a
+				href="/privacy-policy.pdf"
+				target="_blank"
+				rel="noopener"
+				class="underline duration-300 hover:text-neutral-300"
+			>
+				Privacy Policy
+			</a>.
+		</footer>
+	{/if}
 </div>
